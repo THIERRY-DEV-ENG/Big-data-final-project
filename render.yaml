@@ -5,10 +5,11 @@ services:
     plan: free
     rootDir: .
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn web_assistant:app
+    # bind to the $PORT environment variable Render provides and use 1 worker
+    startCommand: gunicorn -w 1 --bind 0.0.0.0:$PORT web_assistant:app
     envVars:
       - key: PYTHON_VERSION
-        value: "3.13"
+        value: "3.11"
       - key: GROQ_API_KEY
         sync: false
       - key: DB_HOST

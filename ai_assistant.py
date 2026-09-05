@@ -82,6 +82,8 @@ SQL query:"""
 def run_sql(sql, engine):
     try:
         import pandas as pd
+import utils.transport
+import utils.session
         df = pd.read_sql(sql, engine)
         if df.empty:
             return "NO_ROWS"

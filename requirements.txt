@@ -7,5 +7,8 @@ python-dotenv==1.0.0
 requests==2.31.0
 pytest==7.4.0
 
+# WSGI server for production
+gunicorn==20.1.0
+
 # Optional: tools used in development
 black
